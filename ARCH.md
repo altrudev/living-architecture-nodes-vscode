@@ -65,7 +65,7 @@ VS Code is a thin adapter over the canonical vendored LAN Free runtime. It trans
 
 ### Current stability state
 
-0.1.4 is the live pre-release. 0.2.0 is the stable candidate with the same code.
+0.2.0 is live as the stable release. 0.1.4 is the last pre-release.
 
 ### Current commercial state
 

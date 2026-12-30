@@ -59,3 +59,5 @@ The release gate requires the live Marketplace pre-release version to equal the 
 ### Recent mutation, 2026-12-30
 
 Handles a stable candidate as well as a pre-release. Records 0.1.4 as the live pre-release and 0.1.0 as the live stable version.
+
+0.2.0 recorded as the live stable release.

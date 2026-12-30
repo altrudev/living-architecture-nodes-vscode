@@ -1,8 +1,8 @@
 # Product Roadmap — Living Architecture Nodes for VS Code
 
-## Current stable — 0.1.0
+## Current stable — 0.2.0
 
-0.1.1 was recorded here as stable, but it was uploaded as a pre-release.
+Live since 2026-12-30. Free. The first normal release since 0.1.0; 0.1.1 to 0.1.4 were pre-releases.
 
 - Workspace scan
 - Architecture-memory health score
@@ -58,13 +58,9 @@ Current Free/Pro/Team capabilities are local-first. Subscriptions unlock capabil
 
 Any future remote compute must be introduced as a separately governed capability with explicit authorization, bounded data scope/cost, and Frequency verification.
 
-## Stable target — 0.2.0
-
-A free release with the code of 0.1.4 and a repaired left-bar icon. Tried in VS Code 1.151.1. It is uploaded by hand.
-
 ## Paid plans
 
-Not part of 0.2.0. Before Pro or Team can be sold, these must work: the entitlement service and its public key, approved prices, checkout, cancellation and downgrade, and offline use of a paid plan.
+Not available yet. Before Pro or Team can be sold, these must work: the entitlement service and its public key, approved prices, checkout, cancellation and downgrade, and offline use of a paid plan.
 
 ## Product capability direction
 

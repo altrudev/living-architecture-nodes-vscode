@@ -37,7 +37,9 @@ if (manifest.pre_release_publish_flag !== '--pre-release') failures.push('pre-re
 if (cmpVersion(manifest.stable_target_version, pkg.version) < (stable ? 0 : 1)) failures.push('stable target version is behind the package');
 if (!/^\d+\.\d+\.\d+$/.test(manifest.current_stable_version || '')) failures.push('current stable Marketplace version must be explicit semver');
 if (manifest.current_stable_marketplace_verified !== true) failures.push('current stable Marketplace version must be independently verified');
-if (cmpVersion(pkg.version, manifest.current_stable_version) <= 0) failures.push('package version must be greater than current stable Marketplace version');
+if (cmpVersion(pkg.version, manifest.current_stable_version) < 0) failures.push('package version must not be behind the stable Marketplace version');
+if (manifest.current_stable_version !== '0.2.0' || manifest.stable_source_commit !== '0952532eebd1af3a2543836f46ea249eec7c33ec' || manifest.stable_artifact_sha256 !== 'd2c4683903ee8cd2cd36825ffa6faca9d9e511e133c473406250585e36e60036') failures.push('live stable release identity drifted');
+if (manifest.stable_marketplace_byte_match_verified !== true) failures.push('the stable file served by Marketplace must be byte-matched');
 if (manifest.pre_release_marketplace_live !== true) failures.push('the live pre-release must be recorded as live');
 if (manifest.pre_release_marketplace_verified !== true) failures.push('live pre-release must be independently verified');
 if (manifest.pre_release_marketplace_version !== '0.1.4') failures.push('verified live Marketplace pre-release must remain 0.1.4 until replacement publication');
@@ -227,7 +229,6 @@ console.log('Vendored core provenance: VERIFIED');
 console.log(`Live artifact SHA-256: ${manifest.pre_release_artifact_sha256}`);
 console.log('Marketplace-served VSIX byte match: VERIFIED');
 console.log(`Publication method: ${manifest.pre_release_publication_method}`);
-console.log(`Stable target: ${manifest.stable_target_version} (uploaded by hand)`);
 console.log('Pricing label: Free');
 console.log('Commercial tiers: Free / Pro / Team');
 console.log('Pro/Team production activation: BLOCKED pending monetization gates');

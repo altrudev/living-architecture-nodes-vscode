@@ -5,7 +5,7 @@
   "changelog_source": "CHANGELOG.md",
   "support_source": "SUPPORT.md",
   "privacy_source": "PRIVACY.md",
-  "current_stable_version": "0.1.0",
+  "current_stable_version": "0.2.0",
   "pre_release_version": "0.1.4",
   "pre_release_publish_flag": "--pre-release",
   "stable_target_version": "0.2.0",
@@ -26,9 +26,7 @@
     "Verify the first GitHub OIDC token exchange before enabling automated publication"
   ],
   "stable_publish_allowed": false,
-  "stable_blockers": [
-    "Val uploads the VSIX by hand on the Marketplace publisher page"
-  ],
+  "stable_blockers": [],
   "required_marketplace_resources": {
     "homepage": "https://altru.dev/living-architecture-nodes",
     "repository": "https://github.com/altrudev/living-architecture-nodes-vscode.git",
@@ -108,5 +106,9 @@
     "production entitlement public verification key embedded and verified",
     "Stripe Pro/Team products and prices approved",
     "checkout, customer portal, and webhook flow verified"
-  ]
+  ],
+  "stable_source_commit": "0952532eebd1af3a2543836f46ea249eec7c33ec",
+  "stable_artifact_sha256": "d2c4683903ee8cd2cd36825ffa6faca9d9e511e133c473406250585e36e60036",
+  "stable_marketplace_last_updated_utc": "2026-12-30T18:20:44.017Z",
+  "stable_marketplace_byte_match_verified": true
 }

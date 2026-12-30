@@ -2,15 +2,13 @@
 Updated: 2026-12-30, VPS
 
 ## Now
-0.1.4 is live as a pre-release. The only normal version is still 0.1.0 (June), whose panel can't be opened. 0.2.0 is built: same code plus the left-bar icon, normal release, not uploaded.
+0.2.0 is live as the normal version (tag v0.2.0, 0952532). Nothing waiting.
 
 ## Next
-1. Val uploads the 0.2.0 .vsix at marketplace.visualstudio.com/manage, with his personal Microsoft account (a private window, because the browser picks another one).
-2. Then record 0.2.0 as live in release/listing-manifest.json, scripts/release-check.js and PRODUCT_ROADMAP.md.
-
-## Checked
-- 0.2.0 run in VS Code 1.151.1 on Linux, 2026-12-30: sections open, untrusted folder refused, draft asks first, export fresh, left-bar icon fixed.
+1. Watch issues. Not tried on Windows or Mac.
 
 ## Gotchas
-- Build a normal release WITHOUT --pre-release. Check each version's PreRelease flag in the Marketplace API afterwards: 0.1.1 was recorded as stable but wasn't.
+- Uploads are by hand at marketplace.visualstudio.com/manage, with Val's personal Microsoft account, in a private window.
+- A normal release is built WITHOUT --pre-release. Check the PreRelease flag in the Marketplace API afterwards.
 - GitHub Actions are off, so the trusted-publishing workflow can't run.
+- Before a release, look at the panel in a real VS Code once. The tests use a stand-in.

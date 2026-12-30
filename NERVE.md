@@ -107,3 +107,4 @@ If mutation/export security fails:
 - Marketplace serves 0.1.4 as a pre-release; the file matches the build, byte for byte.
 - Correction: 0.1.1 was never stable. The only normal version is 0.1.0, so ordinary installs still get the panel that can't be opened.
 - 0.2.0 is the same code as a normal release, without paid plans.
+- 0.2.0 went live as the normal version the same day. The served file matches the build, byte for byte.
