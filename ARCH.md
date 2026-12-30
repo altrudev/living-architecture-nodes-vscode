@@ -65,13 +65,13 @@ VS Code is a thin adapter over the canonical vendored LAN Free runtime. It trans
 
 ### Current stability state
 
-0.1.4 adapter pre-release candidate toward stable 0.2.0.
+0.1.4 is the live pre-release. 0.2.0 is the stable candidate with the same code.
 
 ### Current commercial state
 
 - Marketplace label: Free.
 - Free core: no account required.
-- Paid entitlements: designed but not enabled in the current pre-release channel.
+- Paid entitlements: designed but not enabled.
 - Stable 0.2.0 promotion remains blocked until production billing/entitlement and release gates pass.
 
 ### Current limitations
@@ -79,7 +79,7 @@ VS Code is a thin adapter over the canonical vendored LAN Free runtime. It trans
 - Dirty-node detection still uses modification-time evidence rather than semantic drift.
 - Multi-root workspaces currently use the first workspace root.
 - Virtual workspaces are not supported.
-- Pro/Team features are not active in the pre-release.
+- Pro/Team features are not active.
 
 ## Diagnostic layer
 

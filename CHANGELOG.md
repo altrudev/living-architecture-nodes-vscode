@@ -1,6 +1,17 @@
 # Changelog
 
-## 0.1.4 — Pre-release candidate
+## 0.2.0 — Stable
+
+The first normal release since 0.1.0. The code is the same as pre-release 0.1.4, so everything below since 0.1.0 is new here.
+
+- The lists in the side panel can be opened, so you can see and click the missing, stale and orphan files.
+- The handoff export always looks at the files again first.
+- `CHANGELOG.node.md` is no longer listed as an orphan.
+- Files are only created or exported in a workspace you trust, and never outside it.
+- Exports leave out source code, full file lists and the folder's path on your computer.
+- Free. The paid plans described in PRODUCT-TIERS.md don't exist yet.
+
+## 0.1.4 — Pre-release
 
 Canonical adapter-engine migration.
 
@@ -20,8 +31,7 @@ Canonical adapter-engine migration.
 
 ### Release state
 
-- Live Marketplace pre-release remains 0.1.3.
-- 0.1.4 is not published until the adapter candidate passes full Frequency and Marketplace promotion.
+- Published on Marketplace on 2026-12-30. The file served there matches the one built here, byte for byte.
 
 ## 0.1.3 — Pre-release
 

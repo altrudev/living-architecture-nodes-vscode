@@ -1,6 +1,8 @@
 # Product Roadmap — Living Architecture Nodes for VS Code
 
-## Current stable — 0.1.1
+## Current stable — 0.1.0
+
+0.1.1 was recorded here as stable, but it was uploaded as a pre-release.
 
 - Workspace scan
 - Architecture-memory health score
@@ -11,7 +13,7 @@
 - Quick links to `ARCH.md`, `NERVE.md`, and `CHANGELOG.node.md`
 - Local AI/dev handoff export bundle
 
-## Live pre-release — 0.1.3
+## Earlier pre-release — 0.1.3
 
 Purpose: validate the commercial product boundary and release path without prematurely enabling paid capabilities.
 
@@ -28,13 +30,13 @@ Marketplace status: **published and independently verified live as a pre-release
 - Actual VSIX artifact inspection
 
 
-## Adapter candidate — 0.1.4
+## Live pre-release — 0.1.4
 
 - canonical `lan.adapter.v1` findings from one private LAN Core;
 - VS Code retained as thin host adapter;
 - exact core commit and per-file provenance enforced;
 - workspace authority and entitlement consumption shared with other official adapters;
-- published 0.1.3 remains immutable until 0.1.4 promotion is independently verified.
+- published and byte-matched on 2026-12-30.
 
 ## Canonical commercial model
 
@@ -58,15 +60,11 @@ Any future remote compute must be introduced as a separately governed capability
 
 ## Stable target — 0.2.0
 
-Stable promotion is blocked until all of these are verified:
+A free release with the code of 0.1.4. It waits for two things: a look at the panel in a real VS Code, and the upload by hand.
 
-- production entitlement service
-- production public entitlement verification key
-- approved Stripe Pro/Team product and price configuration
-- checkout, Customer Portal, webhook, cancellation, downgrade, and offline entitlement behavior
-- Marketplace pre-release installation/upgrade validation
-- final VSIX security/leak audit
-- synchronized listing, pricing, privacy, support, license, and changelog
+## Paid plans
+
+Not part of 0.2.0. Before Pro or Team can be sold, these must work: the entitlement service and its public key, approved prices, checkout, cancellation and downgrade, and offline use of a paid plan.
 
 ## Product capability direction
 

@@ -30,20 +30,21 @@ function cmpVersion(a, b) {
 }
 
 if (!/^\d+\.\d+\.\d+$/.test(pkg.version)) failures.push('Marketplace package version must be major.minor.patch with no prerelease suffix');
-if (pkg.version !== manifest.pre_release_version) failures.push('package version does not match listing pre-release version');
-if (manifest.channel !== 'pre-release') failures.push('listing manifest channel must be pre-release');
+const stable = manifest.channel === 'stable';
+if (!['stable', 'pre-release'].includes(manifest.channel)) failures.push('listing manifest channel must be stable or pre-release');
+if (pkg.version !== (stable ? manifest.stable_candidate_version : manifest.pre_release_version)) failures.push('package version does not match the candidate of its channel');
 if (manifest.pre_release_publish_flag !== '--pre-release') failures.push('pre-release publishing flag is missing');
-if (cmpVersion(manifest.stable_target_version, pkg.version) <= 0) failures.push('stable target version must be greater than pre-release version');
+if (cmpVersion(manifest.stable_target_version, pkg.version) < (stable ? 0 : 1)) failures.push('stable target version is behind the package');
 if (!/^\d+\.\d+\.\d+$/.test(manifest.current_stable_version || '')) failures.push('current stable Marketplace version must be explicit semver');
 if (manifest.current_stable_marketplace_verified !== true) failures.push('current stable Marketplace version must be independently verified');
-if (cmpVersion(pkg.version, manifest.current_stable_version) <= 0) failures.push('pre-release version must be greater than current stable Marketplace version');
-if (manifest.pre_release_marketplace_live !== true) failures.push('0.1.3 pre-release must be recorded as live');
+if (cmpVersion(pkg.version, manifest.current_stable_version) <= 0) failures.push('package version must be greater than current stable Marketplace version');
+if (manifest.pre_release_marketplace_live !== true) failures.push('the live pre-release must be recorded as live');
 if (manifest.pre_release_marketplace_verified !== true) failures.push('live pre-release must be independently verified');
-if (manifest.pre_release_marketplace_version !== '0.1.3') failures.push('verified live Marketplace pre-release must remain 0.1.3 until replacement publication');
+if (manifest.pre_release_marketplace_version !== '0.1.4') failures.push('verified live Marketplace pre-release must remain 0.1.4 until replacement publication');
 if (cmpVersion(pkg.version, manifest.pre_release_marketplace_version) <= 0) failures.push('candidate pre-release must be newer than verified live pre-release');
-if (manifest.pre_release_source_commit !== 'f009864aec104577d721e3be478a31d50cf4c1fa') failures.push('live pre-release source commit drifted');
-if (manifest.pre_release_artifact_sha256 !== 'f487f7ed07be9f814a34c744401dbd766f5ee26d5dc459cf93ada3c4a44aa4b9') failures.push('live pre-release artifact hash drifted');
-if (manifest.pre_release_artifact_files !== 45) failures.push('live pre-release artifact file count drifted');
+if (manifest.pre_release_source_commit !== 'c0e9faf5b32f0dac6ff4bdcacb6211bf1527cf71') failures.push('live pre-release source commit drifted');
+if (manifest.pre_release_artifact_sha256 !== '0e0e65f423358f5d584e3ca853ad49243d4d3de10c4f8c3e0ac6aaa8bbcebbf5') failures.push('live pre-release artifact hash drifted');
+if (manifest.pre_release_artifact_files !== 53) failures.push('live pre-release artifact file count drifted');
 if (manifest.pre_release_publication_method !== 'manual-vsix-upload') failures.push('live pre-release publication method drifted');
 if (manifest.pre_release_marketplace_byte_match_verified !== true) failures.push('Marketplace-served VSIX byte-match must be verified');
 const vendored = verifyVendoredCore();
@@ -71,7 +72,8 @@ if (commercial.remote_compute_production_enabled !== false) failures.push('remot
 if (commercial.remote_compute_silent_fallback_allowed !== false) failures.push('silent remote fallback must remain prohibited');
 if (manifest.pre_release_publish_allowed !== false) failures.push('pre-release publishing must remain blocked while Marketplace authentication is unavailable');
 if (!Array.isArray(manifest.pre_release_blockers) || manifest.pre_release_blockers.length === 0) failures.push('pre-release publication blocker must be recorded');
-if (manifest.stable_publish_allowed !== false) failures.push('stable publishing must remain blocked at this stage');
+if (manifest.stable_publish_allowed !== false) failures.push('automated stable publishing must stay off: releases are uploaded by hand');
+if (!manifest.paid_activation_blockers?.length) failures.push('what still blocks paid plans must stay recorded');
 
 if (manifest.publishing_auth_strategy !== 'github-oidc') failures.push('Marketplace publishing auth strategy must be github-oidc');
 if (manifest.trusted_publishing?.provider !== 'github-actions') failures.push('trusted publishing provider must be github-actions');
@@ -191,7 +193,7 @@ for (const phrase of ['Free / Pro / Team','Free  ACTIVE','Pro   DEFINED / NOT YE
 }
 
 const changelog = text('CHANGELOG.md');
-if (!changelog.includes(`## ${pkg.version} — Pre-release`)) failures.push(`CHANGELOG.md is not synchronized to ${pkg.version}`);
+if (!changelog.includes(`## ${pkg.version} — ${stable ? 'Stable' : 'Pre-release'}`)) failures.push(`CHANGELOG.md is not synchronized to ${pkg.version}`);
 
 const icon = fs.existsSync(path.join(root,pkg.icon)) ? fs.readFileSync(path.join(root,pkg.icon)) : Buffer.alloc(0);
 if (icon.length < 8 || icon.toString('hex',0,8) !== '89504e470d0a1a0a') failures.push('Marketplace icon is not a valid PNG');
@@ -215,7 +217,7 @@ if (failures.length) {
 
 console.log('LAN Marketplace release check: VERIFIED');
 console.log(`Extension ID: ${manifest.extension_id}`);
-console.log(`Candidate pre-release artifact: ${pkg.version} ${manifest.pre_release_publish_flag}`);
+console.log(`Candidate: ${pkg.version}, ${manifest.channel}`);
 console.log(`Automated Marketplace publish gate: ${manifest.pre_release_publish_allowed ? 'READY' : 'BLOCKED'}`);
 if (!manifest.pre_release_publish_allowed) console.log(`Automation blocker: ${manifest.pre_release_blockers.join('; ')}`);
 console.log(`Current stable Marketplace: ${manifest.current_stable_version} (verified)`);
@@ -225,7 +227,7 @@ console.log('Vendored core provenance: VERIFIED');
 console.log(`Live artifact SHA-256: ${manifest.pre_release_artifact_sha256}`);
 console.log('Marketplace-served VSIX byte match: VERIFIED');
 console.log(`Publication method: ${manifest.pre_release_publication_method}`);
-console.log(`Stable target: ${manifest.stable_target_version} (blocked until production gates pass)`);
+console.log(`Stable target: ${manifest.stable_target_version} (uploaded by hand)`);
 console.log('Pricing label: Free');
 console.log('Commercial tiers: Free / Pro / Team');
 console.log('Pro/Team production activation: BLOCKED pending monetization gates');

@@ -26,7 +26,7 @@ The commercial product model uses **Free / Pro / Team**. Free remains useful and
 
 Current paid capability direction includes semantic architectural drift, impact analysis, regression correlation, signed verification receipts, historical comparison, shared policy, and cross-repository analysis.
 
-**Paid capabilities and paid prices are not enabled in the current pre-release channel.** Until production pricing, billing, entitlement, and customer-term gates are activated, the extension safely operates as Free.
+**Paid capabilities and paid prices are not enabled.** Until production pricing, billing, entitlement, and customer-term gates are activated, the extension safely operates as Free.
 
 See [PRODUCT-TIERS.md](PRODUCT-TIERS.md) for the public tier contract.
 
@@ -99,6 +99,12 @@ Diagnostic exports are written locally to `.lan-vscode/` by default:
 ```
 
 The export path must remain inside the trusted workspace.
+
+## Limits
+
+- It checks which files are there and how old they are, not whether a node's text is true.
+- "Stale" compares file times. Right after a `git clone` all times are new, so give it little weight then.
+- In a workspace with several folders, only the first one is scanned.
 
 ## Privacy
 

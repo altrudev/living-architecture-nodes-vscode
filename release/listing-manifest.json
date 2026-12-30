@@ -5,11 +5,11 @@
   "changelog_source": "CHANGELOG.md",
   "support_source": "SUPPORT.md",
   "privacy_source": "PRIVACY.md",
-  "current_stable_version": "0.1.1",
+  "current_stable_version": "0.1.0",
   "pre_release_version": "0.1.4",
   "pre_release_publish_flag": "--pre-release",
   "stable_target_version": "0.2.0",
-  "channel": "pre-release",
+  "channel": "stable",
   "pricing_label": "Free",
   "paid_entitlements_enabled": false,
   "publishing_auth_strategy": "github-oidc",
@@ -27,14 +27,8 @@
   ],
   "stable_publish_allowed": false,
   "stable_blockers": [
-    "production entitlement service deployed",
-    "production entitlement public verification key embedded and verified",
-    "Stripe Pro/Team products and prices approved",
-    "checkout, customer portal, and webhook flow verified",
-    "Visual Studio Marketplace trusted publishing policy configured and OIDC exchange verified",
-    "Marketplace pre-release installation and upgrade path verified",
-    "actual VSIX artifact leak/security audit passed",
-    "public docs/listing/pricing/privacy/license synchronized"
+    "0.1.4 opened in a real VS Code: the panel sections open",
+    "Val uploads the VSIX by hand on the Marketplace publisher page"
   ],
   "required_marketplace_resources": {
     "homepage": "https://altru.dev/living-architecture-nodes",
@@ -92,12 +86,12 @@
   "current_stable_marketplace_verified": true,
   "pre_release_marketplace_live": true,
   "pre_release_marketplace_verified": true,
-  "pre_release_marketplace_version": "0.1.3",
-  "pre_release_source_commit": "f009864aec104577d721e3be478a31d50cf4c1fa",
-  "pre_release_artifact_sha256": "f487f7ed07be9f814a34c744401dbd766f5ee26d5dc459cf93ada3c4a44aa4b9",
-  "pre_release_artifact_files": 45,
+  "pre_release_marketplace_version": "0.1.4",
+  "pre_release_source_commit": "c0e9faf5b32f0dac6ff4bdcacb6211bf1527cf71",
+  "pre_release_artifact_sha256": "0e0e65f423358f5d584e3ca853ad49243d4d3de10c4f8c3e0ac6aaa8bbcebbf5",
+  "pre_release_artifact_files": 53,
   "pre_release_publication_method": "manual-vsix-upload",
-  "pre_release_marketplace_last_updated_utc": "2026-09-30T00:56:12.6Z",
+  "pre_release_marketplace_last_updated_utc": "2026-12-30T18:00:07.69Z",
   "pre_release_marketplace_byte_match_verified": true,
   "adapter_runtime": {
     "contract": "lan.adapter.v1",
@@ -108,5 +102,12 @@
     "network_access": false,
     "telemetry": false,
     "provenance_manifest": "vendor/lan-core/manifest.json"
-  }
+  },
+  "stable_candidate_version": "0.2.0",
+  "paid_activation_blockers": [
+    "production entitlement service deployed",
+    "production entitlement public verification key embedded and verified",
+    "Stripe Pro/Team products and prices approved",
+    "checkout, customer portal, and webhook flow verified"
+  ]
 }

@@ -20,3 +20,7 @@ Pre-release 0.1.4 with locked release tooling.
 ## Regression triggers
 
 Runtime dependencies are introduced without review, package tooling becomes unpinned, package-lock disappears, or Marketplace metadata/trust semantics drift.
+
+### Recent mutation, 2026-12-30
+
+Version 0.2.0, stable candidate.

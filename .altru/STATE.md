@@ -2,17 +2,13 @@
 Updated: 2026-12-30, VPS
 
 ## Now
-0.1.4 candidate on branch altru/finish, all checks pass. Marketplace still has 0.1.3 (pre-release) and 0.1.1 (stable).
-
-## Last session
-- The panel's sections could not be opened, so nobody could see which files were missing. Fixed.
-- The export used an old scan. Fixed.
-- `npm test` failed on main (EXPERIMENTS.md had no node). Fixed.
-- PR #1 and #2: the fault they fix is already gone with the vendored core; their cases are now a test here.
+0.1.4 is live as a pre-release. The only normal version is still 0.1.0 (June), whose panel can't be opened. 0.2.0 is built: same code, normal release, not uploaded.
 
 ## Next
-1. Merge, build with `npm run package -- --pre-release`, upload the .vsix by hand on the Marketplace publisher page (Val).
+1. Val opens 0.1.4 in a real VS Code and checks that the panel sections open.
+2. Val uploads the 0.2.0 .vsix at marketplace.visualstudio.com/manage, with his personal Microsoft account (a private window, because the browser picks another one).
+3. Then record 0.2.0 as live in release/listing-manifest.json, scripts/release-check.js and PRODUCT_ROADMAP.md.
 
 ## Gotchas
-- GitHub Actions are off, so the trusted-publishing workflow can't run. 0.1.3 was uploaded by hand too.
-- "Stale" compares file times. After a fresh git clone the times mean little.
+- Build a normal release WITHOUT --pre-release. Check each version's PreRelease flag in the Marketplace API afterwards: 0.1.1 was recorded as stable but wasn't.
+- GitHub Actions are off, so the trusted-publishing workflow can't run.

@@ -55,3 +55,7 @@ The release gate requires an explicit independently verified `current_stable_ver
 ### Live pre-release artifact evidence
 
 The release gate requires the live Marketplace pre-release version to equal the package version and requires the recorded source commit, SHA-256, file count, manual publication method, and byte-match verification evidence. This is independent of the still-pending automated OIDC publishing gate.
+
+### Recent mutation, 2026-12-30
+
+Handles a stable candidate as well as a pre-release. Records 0.1.4 as the live pre-release and 0.1.0 as the live stable version.

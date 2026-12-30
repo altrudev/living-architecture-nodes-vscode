@@ -101,3 +101,9 @@ If mutation/export security fails:
 - `vendor/lan-core/` is generated from one exact private Core commit and verified by hash.
 - `src/scanner.js`, `src/product/workspace-authority.js`, and `src/product/entitlement.js` are compatibility wrappers, not independent engines.
 - Reintroducing duplicate canonical finding/authority/entitlement logic is adapter drift.
+
+### 2026-12-30 0.1.4 live, 0.2.0 stable candidate
+
+- Marketplace serves 0.1.4 as a pre-release; the file matches the build, byte for byte.
+- Correction: 0.1.1 was never stable. The only normal version is 0.1.0, so ordinary installs still get the panel that can't be opened.
+- 0.2.0 is the same code as a normal release, without paid plans.
