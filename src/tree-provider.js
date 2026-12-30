@@ -46,48 +46,43 @@ class ArchitectureTreeProvider {
     const statusIcon = r.status === 'healthy' ? 'pass-filled' : r.status === 'warning' ? 'warning' : 'error';
     const status = new LanTreeItem(`Health: ${r.healthScore}/100 (${r.status})`, TreeItemKind.Status, { icon: statusIcon });
 
-    const artifacts = new LanTreeItem('Required artifacts', TreeItemKind.Section, { icon: 'files' });
-    artifacts.children = [
+    const artifacts = new LanTreeItem('Required artifacts', TreeItemKind.Section, { icon: 'files', children: [
       artifactItem('ARCH.md', !r.missingRequired.includes('ARCH.md'), 'livingArchitectureNodes.openARCH'),
       artifactItem('NERVE.md', !r.missingRequired.includes('NERVE.md'), 'livingArchitectureNodes.openNERVE'),
       artifactItem('CHANGELOG.node.md', !r.missingRequired.includes('CHANGELOG.node.md'), 'livingArchitectureNodes.openChangelog')
-    ];
+    ] });
 
-    const missing = new LanTreeItem(`Missing nodes (${r.missingNodes.length})`, TreeItemKind.Section, { icon: r.missingNodes.length ? 'warning' : 'pass' });
-    missing.children = r.missingNodes.length
+    const missing = new LanTreeItem(`Missing nodes (${r.missingNodes.length})`, TreeItemKind.Section, { icon: r.missingNodes.length ? 'warning' : 'pass', children: r.missingNodes.length
       ? r.missingNodes.map((entry) => new LanTreeItem(`${entry.sourcePath} → ${entry.nodePath}`, TreeItemKind.MissingNode, {
           icon: 'new-file',
           payload: entry,
           command: 'livingArchitectureNodes.generateMissingNodes'
         }))
-      : [new LanTreeItem('None', TreeItemKind.Status, { icon: 'pass' })];
+      : [new LanTreeItem('None', TreeItemKind.Status, { icon: 'pass' })] });
 
-    const dirty = new LanTreeItem(`Dirty nodes (${r.dirtyNodes.length})`, TreeItemKind.Section, { icon: r.dirtyNodes.length ? 'warning' : 'pass' });
-    dirty.children = r.dirtyNodes.length
+    const dirty = new LanTreeItem(`Dirty nodes (${r.dirtyNodes.length})`, TreeItemKind.Section, { icon: r.dirtyNodes.length ? 'warning' : 'pass', children: r.dirtyNodes.length
       ? r.dirtyNodes.map((entry) => new LanTreeItem(`${entry.nodePath}`, TreeItemKind.DirtyNode, {
           icon: 'warning',
           payload: entry,
           command: 'livingArchitectureNodes.openFile',
           commandArg: entry.nodePath
         }))
-      : [new LanTreeItem('None', TreeItemKind.Status, { icon: 'pass' })];
+      : [new LanTreeItem('None', TreeItemKind.Status, { icon: 'pass' })] });
 
-    const orphan = new LanTreeItem(`Orphan nodes (${r.orphanNodes.length})`, TreeItemKind.Section, { icon: r.orphanNodes.length ? 'warning' : 'pass' });
-    orphan.children = r.orphanNodes.length
+    const orphan = new LanTreeItem(`Orphan nodes (${r.orphanNodes.length})`, TreeItemKind.Section, { icon: r.orphanNodes.length ? 'warning' : 'pass', children: r.orphanNodes.length
       ? r.orphanNodes.map((entry) => new LanTreeItem(entry.nodePath, TreeItemKind.OrphanNode, {
           icon: 'question',
           payload: entry,
           command: 'livingArchitectureNodes.openFile',
           commandArg: entry.nodePath
         }))
-      : [new LanTreeItem('None', TreeItemKind.Status, { icon: 'pass' })];
+      : [new LanTreeItem('None', TreeItemKind.Status, { icon: 'pass' })] });
 
-    const actions = new LanTreeItem('Actions', TreeItemKind.Section, { icon: 'tools' });
-    actions.children = [
+    const actions = new LanTreeItem('Actions', TreeItemKind.Section, { icon: 'tools', children: [
       new LanTreeItem('Scan Workspace', TreeItemKind.Action, { icon: 'search', command: 'livingArchitectureNodes.scanWorkspace' }),
       new LanTreeItem('Generate Missing Nodes', TreeItemKind.Action, { icon: 'new-file', command: 'livingArchitectureNodes.generateMissingNodes' }),
       new LanTreeItem('Export AI/Dev Handoff Bundle', TreeItemKind.Action, { icon: 'export', command: 'livingArchitectureNodes.exportHandoffBundle' })
-    ];
+    ] });
 
     return [status, artifacts, missing, dirty, orphan, actions];
   }

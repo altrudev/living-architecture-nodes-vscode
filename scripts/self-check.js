@@ -12,7 +12,7 @@ function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const abs = path.join(dir, entry.name);
     const rel = path.relative(root, abs).replace(/\\/g, '/');
-    if (rel.startsWith('.git/') || rel.startsWith('node_modules/') || rel.startsWith('.lan-vscode/')) continue;
+    if (rel.startsWith('.git/') || rel.startsWith('node_modules/') || rel.startsWith('.lan-vscode/') || rel.startsWith('.altru/')) continue;
     if (entry.isDirectory()) walk(abs);
     else if (entry.isFile()) {
       if (/\.(js|json|yml|yaml|svg|md)$/.test(rel) && !rel.endsWith('.node.md')) sourceFiles.push(rel);

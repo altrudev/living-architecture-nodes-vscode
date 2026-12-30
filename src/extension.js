@@ -11,7 +11,6 @@ const { ArchitectureTreeProvider, TreeItemKind } = require('./tree-provider');
 const { resolveEntitlement } = require('./product/entitlement');
 
 let treeProvider;
-let lastReport = null;
 let extensionContext = null;
 let currentEntitlement = Object.freeze({ tier: 'free', capabilities: new Set(), source: 'free-default', reason: null });
 
@@ -59,7 +58,6 @@ async function runScan(options = {}) {
     sourceExtensions: config.get('sourceExtensions'),
     excludeGlobs: config.get('excludeGlobs')
   });
-  lastReport = report;
   treeProvider.setReport(report);
 
   if (options.showInfo) {
@@ -83,7 +81,8 @@ async function generateMissingNodes(item) {
   if (!await requireTrustedMutation('creating node drafts')) return;
   const workspaceFolder = ensureWorkspaceFolder();
   if (!workspaceFolder) return;
-  const report = lastReport || await runScan({ showInfo: false });
+  const report = await runScan({ showInfo: false }); // always a fresh look: files may have changed since the last scan
+  if (!report) return;
   const missing = item && item.kind === TreeItemKind.MissingNode ? [item.payload] : report.missingNodes;
 
   if (!missing.length) {
@@ -119,7 +118,8 @@ async function exportBundle() {
   if (!await requireTrustedMutation('exporting diagnostics')) return;
   const workspaceFolder = ensureWorkspaceFolder();
   if (!workspaceFolder) return;
-  const report = lastReport || await runScan({ showInfo: false });
+  const report = await runScan({ showInfo: false }); // always a fresh look: files may have changed since the last scan
+  if (!report) return;
   const config = vscode.workspace.getConfiguration('livingArchitectureNodes');
   const exportPath = config.get('exportPath') || '.lan-vscode';
   const result = await exportDiagnostics(workspaceFolder.uri.fsPath, report, {

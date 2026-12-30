@@ -11,3 +11,7 @@ Health scoring and UI status remain host presentation policy; canonical findings
 ## Regression triggers
 
 Reimplementation of scanning/finding semantics in this file, hidden network behavior, loss of custom exclusions, or adapter/core provenance disappearing.
+
+### Recent mutation, 2026-12-30
+
+0.1.4 candidate: panel sections open again; exports and drafts start from a fresh scan.

@@ -39,3 +39,7 @@ Do not introduce hidden telemetry, repository-content upload, private signing ke
 - Version or tier semantics becoming stale.
 - Trust/path controls weakening.
 - Generated drafts being represented as verified architecture truth.
+
+### Recent mutation, 2026-12-30
+
+0.1.4 candidate: panel sections open again; exports and drafts start from a fresh scan.

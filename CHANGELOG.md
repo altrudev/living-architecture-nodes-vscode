@@ -12,6 +12,12 @@ Canonical adapter-engine migration.
 - Preserved VS Code-specific health scoring, tree UI, commands, and custom exclusion globs as host policy.
 - Added deterministic vendored-core provenance/hash verification.
 
+### Fixed
+
+- The lists in the side panel can be opened. Each section showed its number, but had no arrow, so missing, stale and orphan files could not be seen or clicked.
+- The handoff export looks at the files again first. It used to export the last scan, even when files had changed since.
+- The scanner is tested against the public protocol's conformance cases.
+
 ### Release state
 
 - Live Marketplace pre-release remains 0.1.3.

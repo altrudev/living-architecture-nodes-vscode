@@ -5,3 +5,7 @@ scripts/**
 release/**
 .lan-vscode/**
 package-lock.json
+
+.altru/**
+EXPERIMENTS.md
+EXPERIMENTS.node.md

@@ -1,6 +1,7 @@
 'use strict';
 
 const core = require('../../vendor/lan-core/index.cjs');
+const { version } = require('../../package.json');
 const provenance = require('../../vendor/lan-core/manifest.json');
 
 function calculateHealth(counts) {
@@ -16,7 +17,7 @@ async function scanWorkspace(rootPath, options = {}) {
   const canonical = core.executeAdapterRequest({
     schema: 'lan.adapter.request.v1',
     operation: 'scan',
-    host: { kind: 'vscode', version: '0.1.4' },
+    host: { kind: 'vscode', version },
     workspace: {
       root: rootPath,
       sourceExtensions: options.sourceExtensions,
