@@ -27,7 +27,6 @@
   ],
   "stable_publish_allowed": false,
   "stable_blockers": [
-    "0.1.4 opened in a real VS Code: the panel sections open",
     "Val uploads the VSIX by hand on the Marketplace publisher page"
   ],
   "required_marketplace_resources": {

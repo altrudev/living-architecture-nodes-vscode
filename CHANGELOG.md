@@ -2,10 +2,11 @@
 
 ## 0.2.0 — Stable
 
-The first normal release since 0.1.0. The code is the same as pre-release 0.1.4, so everything below since 0.1.0 is new here.
+The first normal release since 0.1.0. Apart from the left-bar icon, the code is the same as pre-release 0.1.4, so everything below since 0.1.0 is new here.
 
 - The lists in the side panel can be opened, so you can see and click the missing, stale and orphan files.
 - The handoff export always looks at the files again first.
+- The icon in the left bar shows the bars and the tick. It was a plain square.
 - `CHANGELOG.node.md` is no longer listed as an orphan.
 - Files are only created or exported in a workspace you trust, and never outside it.
 - Exports leave out source code, full file lists and the folder's path on your computer.

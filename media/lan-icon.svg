@@ -1,8 +1,9 @@
-<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="8" y="8" width="112" height="112" rx="28" fill="#0f172a"/>
-  <path d="M34 36h60v14H34V36Z" fill="#ff9f43"/>
-  <path d="M34 57h38v14H34V57Z" fill="#38bdf8"/>
-  <path d="M34 78h60v14H34V78Z" fill="#86efac"/>
-  <circle cx="93" cy="64" r="11" fill="#ff9f43"/>
-  <path d="M88 64l4 4 8-10" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<svg width="24" height="24" viewBox="28 22 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- VS Code paints every solid part in one colour, so there is no background, and the tick is a hole in the circle. -->
+  <mask id="tick" maskUnits="userSpaceOnUse" x="28" y="22" width="84" height="84">
+    <rect x="28" y="22" width="84" height="84" fill="#fff"/>
+    <path d="M87 64l5 5 10-11" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask>
+  <path d="M34 34h62v13H34V34ZM34 57.5h38v13H34v-13ZM34 81h62v13H34V81Z" fill="#fff"/>
+  <circle cx="94.5" cy="64" r="14" fill="#fff" mask="url(#tick)"/>
 </svg>

@@ -81,3 +81,7 @@ None recorded yet.
 ### Suspected hidden coupling
 
 This file may be coupled to extension command registration, scan report shape, and expected public Living Architecture Nodes terminology.
+
+### Recent mutation, 2026-12-30
+
+No background any more: VS Code paints all solid parts in one colour, so the icon was a plain square. Seen in VS Code 1.151.1.

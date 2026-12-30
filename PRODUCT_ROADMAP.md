@@ -60,7 +60,7 @@ Any future remote compute must be introduced as a separately governed capability
 
 ## Stable target — 0.2.0
 
-A free release with the code of 0.1.4. It waits for two things: a look at the panel in a real VS Code, and the upload by hand.
+A free release with the code of 0.1.4 and a repaired left-bar icon. Tried in VS Code 1.151.1. It is uploaded by hand.
 
 ## Paid plans
 
